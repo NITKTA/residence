@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            background-color: aqua;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+        .btn{
+            padding: 10px 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="menu">1</h1>
+    <button onclick="increment()">+</button>
+    <button class="btn" onclick="decrement()">-</button>
+</body>
+<script>
+    let plus=0;
+    function increment() {
+        plus++; {
+         document.getElementById("menu").innerHTML=plus;
+        }      
+    }
+    function decrement() {
+    if(plus>0){
+        plus--;
+        document.getElementById("menu").innerHTML=plus;
+    }
+}
+
+</script>
+</html>

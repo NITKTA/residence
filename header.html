@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Header</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+header{
+    background:#fff;
+    padding:15px 30px;
+}
+
+.container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo a{
+    text-decoration:none;
+    font-size:24px;
+    font-weight:bold;
+    color:#000;
+}
+
+#menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+#menu li a{
+    text-decoration:none;
+    color:#000;
+}
+
+.header-btn button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+#showmenu{
+    display:none;
+    font-size:24px;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+/* Mobile View */
+@media(max-width:768px){
+
+    #showmenu{
+        display:block;
+    }
+
+    #menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#fff;
+        flex-direction:column;
+        padding:20px;
+        text-align:center;
+    }
+
+    #menu.active{
+        display:flex;
+    }
+
+    .header-btn{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <a href="#">LOGO</a>
+        </div>
+
+        <button id="showmenu">☰</button>
+
+        <ul id="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Treatments</a></li>
+            <li><a href="#">Surgeries</a></li>
+            <li><a href="#">Cancer Prevention</a></li>
+            <li><a href="#">Genetic Screening</a></li>
+        </ul>
+
+        <div class="header-btn">
+            <button>Book Appointment</button>
+        </div>
+
+    </div>
+</header>
+
+<script>
+let menu = document.getElementById("menu");
+let button = document.getElementById("showmenu");
+
+button.addEventListener("click", function() {
+    menu.classList.toggle("active");
+});
+</script>
+
+</body>
+</html>
